@@ -55,3 +55,4 @@ All ingestion modules are grouped in [`document_loaders/`](document_loaders/), w
 | `CHUNK_SIZE` | `1000` | Text chunk size |
 | `CHUNK_OVERLAP` | `180` | Text overlap between chunks |
 # RAG_Project
+# RAG_Project
