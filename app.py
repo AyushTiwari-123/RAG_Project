@@ -211,12 +211,31 @@ def render_sources(passages: list[dict]) -> None:
 
 st.set_page_config(page_title=f"{APP_NAME} · Chat with your sources", page_icon="📄", layout="wide")
 st.markdown("""<style>
-.stApp{background:#f6f7fb}[data-testid="stSidebar"]{background:#fff;border-right:1px solid #e8eaf0}
-.hero{padding:1.5rem 1.7rem;border:1px solid #e6e9f2;border-radius:18px;background:linear-gradient(120deg,#fff,#f1f5ff);margin-bottom:1rem}
-.hero-kicker{color:#5267b8;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.hero h1{color:#18223b;font-size:2rem;margin:.1rem 0}.hero p{color:#68738a;margin:.4rem 0 0}
-.doc-card{padding:1rem;border:1px solid #e6e9f2;border-radius:14px;background:white}.stChatMessage{background:white;border:1px solid #eaecf2;border-radius:14px}footer{visibility:hidden}
+/* Keep the app readable even when the device or browser prefers dark mode. */
+:root{color-scheme:light}
+.stApp{background:#f6f7fb;color:#18223b}
+[data-testid="stHeader"]{background:#f6f7fb}
+[data-testid="stSidebar"]{background:#fff;border-right:1px solid #e8eaf0}
+.stApp p,.stApp label,.stApp li,.stApp [data-testid="stMarkdownContainer"]{color:#26334d}
+.stApp [data-testid="stCaptionContainer"]{color:#526078}
+.hero{padding:1.5rem 1.7rem;border:1px solid #e6e9f2;border-radius:18px;background:#fff;margin-bottom:1rem}
+.hero-kicker{color:#4359a8;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{color:#18223b;font-size:2rem;margin:.1rem 0}.hero p{color:#46536d;margin:.4rem 0 0}
+.doc-card{padding:1rem;border:1px solid #dce1ec;border-radius:14px;background:#fff;color:#18223b}.doc-card b{color:#18223b}.doc-card hr{border-color:#dce1ec}
+.stChatMessage{background:#fff;border:1px solid #dce1ec;border-radius:14px}
+.stApp input,.stApp textarea,[data-baseweb="select"]>div{background:#fff!important;color:#18223b!important;border-color:#cbd3e1!important}
+.stApp input::placeholder,.stApp textarea::placeholder{color:#68758c!important;opacity:1}
+button[kind="secondary"]{color:#18223b}
+footer{visibility:hidden}
 div[data-testid="InputInstructions"]{display:none!important}
+@media(max-width:640px){
+  .stApp [data-testid="stMainBlockContainer"]{padding:1rem .8rem 5rem}
+  .hero{padding:1.1rem;border-radius:14px}
+  .hero h1{font-size:1.55rem;line-height:1.2}
+  .hero p{font-size:.95rem;line-height:1.45}
+  .doc-card{padding:.8rem;font-size:.95rem;overflow-wrap:anywhere}
+  .stChatMessage{padding:.8rem}
+}
 </style><div class="hero"><div class="hero-kicker">Your reading and research workspace</div>
 <h1>Chat with your sources</h1><p>Add files or webpages, combine them, and ask questions with citations.</p></div>""", unsafe_allow_html=True)
 
